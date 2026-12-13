@@ -73,7 +73,7 @@ Address attributes by **id**, and encode each value **for its type** — a `perc
 
 ```bash
 curl -fsS "${auth[@]}" "$BASE/v1/files/main/instruments/attribute-types"
-# → [{ "id":"ter","name":"TER","type":"percent","supported":true }, …]
+# → {"items":[{"id":"ter","name":"TER","type":"percent","supported":true}, …]}
 ```
 
 Then set the TER to 0.7 % and clear the rating in one call:
