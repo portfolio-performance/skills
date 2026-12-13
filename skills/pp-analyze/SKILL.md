@@ -197,7 +197,7 @@ Don't add the two kinds into a single "profit" figure without saying which part 
 - **`holdingPeriodDays` is a share-weighted average**, not `end − start` — they diverge as soon as a position was accumulated or partly sold.
 - **`transactionCount`** — 2 for a clean buy and sell, more for an accumulated or partially sold position.
 - **`start` / `end` are local, offset-less date-times** (`"2024-03-04T00:00:00"`); don't read them as UTC.
-- **`instrument` and `portfolio` are references** — join by `uuid` to `instruments/{uuid}` and `investment-accounts/{uuid}` (that's **pp-inspect**). `instrument.currencyCode` is the instrument's own currency, not what the amounts were converted into.
+- **`instrument` and `investmentAccount` are references** — join by `uuid` to `instruments/{uuid}` and `investment-accounts/{uuid}` (that's **pp-inspect**). `instrument.currencyCode` is the instrument's own currency, not what the amounts were converted into.
 - **`note`** is the note on the trade's *last* transaction — the closing one for a closed trade, the most recent one for an open trade. Omitted when there is none.
 
 ### The instrument route answers with an empty list, not a 404
