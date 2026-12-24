@@ -63,13 +63,13 @@ Then **tell the user to look at Portfolio Performance and approve the request.**
 
 ## Step 2 — poll until the user answers
 
-Poll every 1–2 s. The request **expires after 2 minutes**. The terminal state is delivered **exactly once** — capture the token the moment it appears.
+Poll every 1–2 s. The request **expires after 2 minutes**. The terminal state is delivered **exactly once** — capture the token the moment it appears, **without printing the raw response or token to stdout** (so it never leaks into logs or agent transcripts).
 
 ```bash
 for i in $(seq 1 90); do
   S=$(curl -fsS "$BASE/v1/auth/requests/$ID")
   case "$S" in
-    *'"status":"approved"'*) echo "$S"; break ;;
+    *'"status":"approved"'*) echo "approved"; break ;;
     *'"status":"denied"'*)   echo "user declined"; exit 1 ;;
     *'"status":"expired"'*)  echo "request expired — start over"; exit 1 ;;
   esac
@@ -80,14 +80,14 @@ TOKEN=$(printf '%s' "$S" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p')
 
 ## Step 3 — store the token (so you don't re-pair every session)
 
-The token cannot be retrieved again. Persist it for future sessions, owner-only:
+The token cannot be retrieved again. Persist it owner-only (never echo `$TOKEN`) for future sessions:
 
 ```bash
 mkdir -p ~/.config/portfolio-performance
 umask 177 && printf '%s' "$TOKEN" > ~/.config/portfolio-performance/rest-token
 ```
 
-(If the user prefers, they can instead `export PP_TOKEN=…` in their shell profile — env wins over the dotfile.)
+(Prefer `export PP_TOKEN=…` in the user's shell profile or secret manager when available — env wins over the dotfile.)
 
 ## Step 4 — verify you're in
 
